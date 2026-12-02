@@ -1,0 +1,156 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #081525;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    line-height: 1.8;
+}
+
+header {
+    background: linear-gradient(135deg, #102c4c, #087caa);
+    text-align: center;
+    padding: 45px 15px;
+}
+
+header h1 {
+    font-size: 32px;
+    color: #00e5ff;
+}
+
+header p {
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+nav {
+    background: #10243a;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 15px;
+    gap: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #00e5ff;
+}
+
+main {
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 25px;
+    background: #11263d;
+    border-radius: 15px;
+}
+
+main h2 {
+    color: #00e5ff;
+    margin-bottom: 15px;
+    margin-top: 20px;
+}
+
+main p {
+    margin-bottom: 12px;
+    color: #d4e2ef;
+}
+
+.button {
+    display: inline-block;
+    background: #00a9d6;
+    color: white;
+    padding: 12px 25px;
+    margin-top: 20px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #10243a;
+    color: #9db5ca;
+    margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    main {
+        margin: 20px 12px;
+        padding: 18px;
+    }
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.card {
+    background: #1b3552;
+    border: 1px solid #087caa;
+    padding: 18px;
+    border-radius: 12px;
+}
+
+.card h3 {
+    color: #00e5ff;
+    margin-bottom: 10px;
+}
+
+.card p {
+    margin-bottom: 15px;
+}
+
+.card a {
+    color: #00e5ff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+.card {
+    transition: transform 0.2s ease;
+    border: 2px solid #087caa;
+}
+
+.card:active {
+    transform: scale(0.96);
+    background: #254b70;
+}
+
+.card a {
+    display: inline-block;
+    padding: 8px 12px;
+    background: #087caa;
+    color: white;
+    border-radius: 6px;
+}
+
+.card a:active {
+    background: #00e5ff;
+    color: #10243a;
+}

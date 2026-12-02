@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار الأمن السيبراني</title>
+<link rel="stylesheet" href="styl.css">
+
+<style>
+.question {
+    background: #1b3552;
+    padding: 15px;
+    margin: 18px 0;
+    border-radius: 10px;
+}
+
+.question label {
+    display: block;
+    padding: 8px;
+    color: white;
+}
+
+#result {
+    color: #00e5ff;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>اختبر معلوماتك</h1>
+<p>اختبار الأمن السيبراني</p>
+</header>
+
+<main>
+
+<form id="quizForm">
+
+<div class="question">
+<h3>1- ما الهدف من التشفير؟</h3>
+<label><input type="radio" name="q1" value="a"> حماية البيانات</label>
+<label><input type="radio" name="q1" value="b"> حذف البيانات</label>
+<label><input type="radio" name="q1" value="c"> زيادة السرعة</label>
+</div>
+
+<div class="question">
+<h3>2- ماذا يعني HTTPS؟</h3>
+<label><input type="radio" name="q2" value="a"> اتصال آمن</label>
+<label><input type="radio" name="q2" value="b"> لعبة</label>
+<label><input type="radio" name="q2" value="c"> نظام تشغيل</label>
+</div>
+
+<div class="question">
+<h3>3- ما وظيفة المصادقة؟</h3>
+<label><input type="radio" name="q3" value="a"> التحقق من الهوية</label>
+<label><input type="radio" name="q3" value="b"> حذف الحساب</label>
+<label><input type="radio" name="q3" value="c"> تشغيل الجهاز</label>
+</div>
+
+<div class="question">
+<h3>4- ماذا يعني TLS؟</h3>
+<label><input type="radio" name="q4" value="a"> بروتوكول أمني</label>
+<label><input type="radio" name="q4" value="b"> لغة برمجة</label>
+<label><input type="radio" name="q4" value="c"> محرك بحث</label>
+</div>
+
+<div class="question">
+<h3>5- ما المصادقة الثنائية؟</h3>
+<label><input type="radio" name="q5" value="a"> خطوتان للتحقق</label>
+<label><input type="radio" name="q5" value="b"> حسابان</label>
+<label><input type="radio" name="q5" value="c"> كلمتا مرور</label>
+</div>
+
+<div class="question">
+<h3>6- ما مثال المصادقة البيومترية؟</h3>
+<label><input type="radio" name="q6" value="a"> بصمة الإصبع</label>
+<label><input type="radio" name="q6" value="b"> اسم المستخدم</label>
+<label><input type="radio" name="q6" value="c"> البريد الإلكتروني</label>
+</div>
+
+<div class="question">
+<h3>7- ما وظيفة الشهادة الرقمية؟</h3>
+<label><input type="radio" name="q7" value="a"> إثبات هوية الموقع</label>
+<label><input type="radio" name="q7" value="b"> زيادة التخزين</label>
+<label><input type="radio" name="q7" value="c"> حذف الملفات</label>
+</div>
+
+<div class="question">
+<h3>8- ما البروتوكول المستخدم لتأمين HTTPS؟</h3>
+<label><input type="radio" name="q8" value="a"> TLS</label>
+<label><input type="radio" name="q8" value="b"> FTP</label>
+<label><input type="radio" name="q8" value="c"> SMTP</label>
+</div>
+
+<div class="question">
+<h3>9- ما فائدة كلمة المرور القوية؟</h3>
+<label><input type="radio" name="q9" value="a"> حماية الحساب</label>
+<label><input type="radio" name="q9" value="b"> إبطاء الجهاز</label>
+<label><input type="radio" name="q9" value="c"> مشاركة الحساب</label>
+</div>
+
+<div class="question">
+<h3>10- لماذا نحدث البرامج؟</h3>
+<label><input type="radio" name="q10" value="a"> إصلاح الثغرات</label>
+<label><input type="radio" name="q10" value="b"> حذف الإنترنت</label>
+<label><input type="radio" name="q10" value="c"> إيقاف الحماية</label>
+</div>
+
+<button type="button" class="button" id="checkButton">
+احسب النتيجة
+</button>
+
+</form>
+
+<h2 id="result">نتيجتك ستظهر هنا</h2>
+
+<a class="button" href="index.html">العودة للرئيسية</a>
+
+</main>
+
+<script>
+document.getElementById("checkButton").addEventListener("click", function() {
+
+    const answers = {
+        q1:"a", q2:"a", q3:"a", q4:"a", q5:"a",
+        q6:"a", q7:"a", q8:"a", q9:"a", q10:"a"
+    };
+
+    let score = 0;
+    let unanswered = 0;
+
+    for (let q in answers) {
+        const selected = document.querySelector(
+            'input[name="' + q + '"]:checked'
+        );
+
+        if (!selected) {
+            unanswered++;
+        } else if (selected.value === answers[q]) {
+            score++;
+        }
+    }
+
+    if (unanswered > 0) {
+        document.getElementById("result").textContent =
+            "أجب عن جميع الأسئلة أولاً. المتبقي: " + unanswered;
+        return;
+    }
+
+    let message;
+
+    if (score >= 9) {
+        message = "ممتاز! معرفة قوية.";
+    } else if (score >= 7) {
+        message = "جيد جداً!";
+    } else if (score >= 5) {
+        message = "جيد، تحتاج إلى مراجعة.";
+    } else {
+        message = "تحتاج إلى مزيد من التعلم.";
+    }
+
+    document.getElementById("result").textContent =
+        "نتيجتك: " + score + " من 10 - " + message;
+});
+</script>
+
+</body>
+</html>
